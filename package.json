@@ -1,0 +1,23 @@
+{
+  "name": "toa-nha-3d-viewer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Trang xem mô hình tòa nhà 3D trên điện thoại (chỉ xoay, thu phóng, toàn màn hình)",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "build:single": "vite build --mode single",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0",
+    "vite-plugin-singlefile": "^2.3.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

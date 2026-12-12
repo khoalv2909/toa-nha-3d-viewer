@@ -1,0 +1,1022 @@
+{
+  "version": 1,
+  "building": {
+    "width": 10,
+    "depth": 40,
+    "floorHeight": 3.32,
+    "floors": 5
+  },
+  "floors": [
+    {
+      "id": 1,
+      "name": "Tầng 1 · Mặt bằng trống",
+      "items": []
+    },
+    {
+      "id": 2,
+      "name": "Tầng 2 · Mặt bằng trống",
+      "items": []
+    },
+    {
+      "id": 3,
+      "name": "Tầng 3 · Mặt bằng trống",
+      "items": [
+        {
+          "id": "f3-new-1796787243474-2me7t",
+          "type": "wall",
+          "name": "Tường mới",
+          "x": 0,
+          "z": 0,
+          "w": 10,
+          "d": 0.15,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Tầng 4 · Mặt bằng trống",
+      "items": []
+    },
+    {
+      "id": 5,
+      "name": "Tầng 5 · Mặt bằng trống",
+      "items": []
+    }
+  ],
+  "slabs": [
+    {
+      "north": 0,
+      "south": 0,
+      "east": 0,
+      "west": 0,
+      "balcony": false,
+      "lowWall": 0,
+      "railH": 1.1,
+      "cage": false,
+      "pierL": 0,
+      "pierR": 0
+    },
+    {
+      "north": 0,
+      "south": 0,
+      "east": 0,
+      "west": 0,
+      "balcony": false,
+      "lowWall": 0,
+      "railH": 1.1,
+      "cage": false,
+      "pierL": 0,
+      "pierR": 0
+    },
+    {
+      "north": 0,
+      "south": 0,
+      "east": 0.9,
+      "west": 0,
+      "balcony": true,
+      "lowWall": 0.5,
+      "railH": 1,
+      "cage": true,
+      "pierL": 0.3,
+      "pierR": 0
+    },
+    {
+      "north": 0,
+      "south": 0,
+      "east": 0.9,
+      "west": 0,
+      "balcony": true,
+      "lowWall": 1.2,
+      "railH": 1.2,
+      "cage": true,
+      "pierL": 0.2,
+      "pierR": 0
+    },
+    {
+      "north": 0,
+      "south": 0,
+      "east": 0.9,
+      "west": 0,
+      "balcony": true,
+      "lowWall": 1.2,
+      "railH": 1.2,
+      "cage": true,
+      "pierL": 0.2,
+      "pierR": 0.2
+    }
+  ],
+  "facades": {
+    "version": 18,
+    "walls": [
+      {
+        "id": "east",
+        "side": "east",
+        "name": "Mặt Đông (mặt tiền 10 m)",
+        "offset": 0,
+        "length": 10,
+        "height": 17.3,
+        "thickness": 0.2,
+        "baseColor": "#ffffff",
+        "visible": true,
+        "elements": [
+          {
+            "id": "e-t1-tile",
+            "kind": "tile",
+            "name": "Ốp gạch men tầng 1 (180 × 320)",
+            "x": 0,
+            "y": -0.38,
+            "w": 10,
+            "h": 3.3,
+            "color": "#f3f3f0",
+            "depth": 0.02,
+            "tileW": 1.8,
+            "tileH": 3.2
+          },
+          {
+            "id": "e-t2-wall",
+            "kind": "panel",
+            "name": "Tường tầng 2 (xanh lá)",
+            "x": 0,
+            "y": 3.3,
+            "w": 10,
+            "h": 3.32,
+            "color": "#fdff0a",
+            "depth": 0.02
+          },
+          {
+            "id": "e-t3-wall",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá)",
+            "x": 0.2,
+            "y": 6.6,
+            "w": 6.4,
+            "h": 3.32,
+            "color": "#fdff0a",
+            "depth": 0.02
+          },
+          {
+            "id": "e-t3-wall-red",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (đỏ)",
+            "x": 6.6,
+            "y": 6.64,
+            "w": 3.4,
+            "h": 3.32,
+            "color": "#f61f1e",
+            "depth": 0.02
+          },
+          {
+            "id": "e-t4-wall",
+            "kind": "panel",
+            "name": "Tường trong tầng 4 (vàng)",
+            "x": 0.2,
+            "y": 9.96,
+            "w": 6.4,
+            "h": 3.32,
+            "color": "#fdff0a",
+            "depth": 0.02
+          },
+          {
+            "id": "e-t4-wall-red",
+            "kind": "panel",
+            "name": "Tường trong tầng 4 (đỏ)",
+            "x": 6.6,
+            "y": 9.96,
+            "w": 3.4,
+            "h": 3.32,
+            "color": "#f61f1e",
+            "depth": 0.02
+          },
+          {
+            "id": "e-t5-wall",
+            "kind": "panel",
+            "name": "Tường trong tầng 5 (xanh lá)",
+            "x": 0.25,
+            "y": 13.3,
+            "w": 6.4,
+            "h": 3.32,
+            "color": "#f6fd1d",
+            "depth": 0.02
+          },
+          {
+            "id": "e-t5-wall-red",
+            "kind": "panel",
+            "name": "Tường trong tầng 5 (đỏ)",
+            "x": 6.6,
+            "y": 13.28,
+            "w": 3.4,
+            "h": 3.32,
+            "color": "#f61f1e",
+            "depth": 0.02
+          },
+          {
+            "id": "e-band-t2",
+            "kind": "band",
+            "name": "Dải sàn tầng 2",
+            "x": 0,
+            "y": 2.92,
+            "w": 10,
+            "h": 0.4,
+            "color": "#333789",
+            "depth": 0.5
+          },
+          {
+            "id": "e-t3-bump",
+            "kind": "panel",
+            "name": "Mảng tường logo tầng 3 (1,6 × 0,9)",
+            "x": 4.2,
+            "y": 6.5,
+            "w": 1.6,
+            "h": 0.9,
+            "color": "#01a44c",
+            "depth": 0.14,
+            "edge": true
+          },
+          {
+            "id": "e-t5-window",
+            "kind": "window",
+            "name": "Cửa sổ tầng 5",
+            "x": 2.1,
+            "y": 14.03,
+            "w": 3.5,
+            "h": 1.6,
+            "color": "#94d6ff",
+            "depth": 0.05,
+            "trim": "#f06eaa",
+            "trimW": 0.1
+          },
+          {
+            "id": "e-t5-door",
+            "kind": "door",
+            "name": "Cửa đi tầng 5",
+            "x": 6.85,
+            "y": 13.28,
+            "w": 1.3,
+            "h": 2.15,
+            "color": "#ffffff",
+            "depth": 0.05
+          },
+          {
+            "id": "e-t5-vent",
+            "kind": "vent",
+            "name": "Lam đỏ tầng 5",
+            "x": 8.35,
+            "y": 13.93,
+            "w": 0.9,
+            "h": 1.75,
+            "color": "#cb4943",
+            "depth": 0.05,
+            "pattern": "louver"
+          },
+          {
+            "id": "e-t4-window",
+            "kind": "window",
+            "name": "Cửa sổ tầng 4",
+            "x": 2.05,
+            "y": 10.61,
+            "w": 3.5,
+            "h": 1.65,
+            "color": "#9edaff",
+            "depth": 0.05,
+            "trim": "#f06eaa",
+            "trimW": 0.1
+          },
+          {
+            "id": "e-t4-door",
+            "kind": "door",
+            "name": "Cửa đi tầng 4",
+            "x": 6.9,
+            "y": 9.96,
+            "w": 1.3,
+            "h": 2.15,
+            "color": "#ffffff",
+            "depth": 0
+          },
+          {
+            "id": "e-t4-vent",
+            "kind": "vent",
+            "name": "Lam đỏ tầng 4",
+            "x": 8.55,
+            "y": 11.01,
+            "w": 0.65,
+            "h": 1.5,
+            "color": "#c55651",
+            "depth": 0.05,
+            "pattern": "louver"
+          },
+          {
+            "id": "e-t3-window",
+            "kind": "window",
+            "name": "Cửa sổ lớn tầng 3",
+            "x": 2.45,
+            "y": 7.35,
+            "w": 2.4,
+            "h": 1.6,
+            "color": "#94d6ff",
+            "depth": 0.05,
+            "trim": "#f06eaa",
+            "trimW": 0.1
+          },
+          {
+            "id": "e-t3-window-s",
+            "kind": "window",
+            "name": "Cửa sổ nhỏ tầng 3",
+            "x": 5.3,
+            "y": 7.44,
+            "w": 0.8,
+            "h": 1.5,
+            "color": "#99d8ff",
+            "depth": 0.05,
+            "trim": "#f06eaa",
+            "trimW": 0.1
+          },
+          {
+            "id": "e-t3-door",
+            "kind": "door",
+            "name": "Cửa đi tầng 3",
+            "x": 6.9,
+            "y": 6.64,
+            "w": 1.25,
+            "h": 2.15,
+            "color": "#ffffff",
+            "depth": 0.05
+          },
+          {
+            "id": "e-t3-vent",
+            "kind": "vent",
+            "name": "Lam đỏ tầng 3",
+            "x": 8.6,
+            "y": 7.04,
+            "w": 0.6,
+            "h": 1.75,
+            "color": "#df4b43",
+            "depth": 0.05,
+            "pattern": "louver"
+          },
+          {
+            "id": "e-t2-vent",
+            "kind": "vent",
+            "name": "Lam đỏ tầng 2",
+            "x": 0.7,
+            "y": 3.82,
+            "w": 1.2,
+            "h": 1.95,
+            "color": "#b8615f",
+            "depth": 0.05,
+            "pattern": "louver"
+          },
+          {
+            "id": "e-t2-window-a",
+            "kind": "window",
+            "name": "Cửa sổ tầng 2 (trái)",
+            "x": 2.35,
+            "y": 3.77,
+            "w": 2.15,
+            "h": 1.95,
+            "color": "#99d8ff",
+            "depth": 0.05,
+            "trim": "#f06eaa",
+            "trimW": 0.1
+          },
+          {
+            "id": "e-t2-window-b",
+            "kind": "window",
+            "name": "Cửa sổ tầng 2 (phải)",
+            "x": 5.1,
+            "y": 3.77,
+            "w": 3.5,
+            "h": 1.95,
+            "color": "#9edaff",
+            "depth": 0.09,
+            "edge": false,
+            "trim": "#fdff0a",
+            "trimW": 0.1
+          },
+          {
+            "id": "e-t1-open-a",
+            "kind": "opening",
+            "name": "Cổng song sắt đỏ (trái)",
+            "x": 0.7,
+            "y": 0,
+            "w": 3.6,
+            "h": 2.6,
+            "color": "#006b2b",
+            "depth": 0.02,
+            "pattern": "gate"
+          },
+          {
+            "id": "e-t1-open-b",
+            "kind": "opening",
+            "name": "Cổng song sắt đỏ (phải)",
+            "x": 5.7,
+            "y": 0,
+            "w": 3.6,
+            "h": 2.6,
+            "color": "#006b2b",
+            "depth": 0.02,
+            "pattern": "gate"
+          },
+          {
+            "id": "e-t3-parapet",
+            "kind": "panel",
+            "name": "Sơn lan can tầng 3",
+            "x": 0,
+            "y": 6.44,
+            "w": 9.9,
+            "h": 0.7,
+            "color": "#01a44c",
+            "depth": 0.02,
+            "pattern": "nested",
+            "layers": [
+              {
+                "color": "#ffffff",
+                "t": 0.06
+              },
+              {
+                "color": "#01a44c"
+              }
+            ],
+            "edge": true
+          },
+          {
+            "id": "e-t4-parapet",
+            "kind": "panel",
+            "name": "Sơn lan can tầng 4 (trắng)",
+            "x": 0.25,
+            "y": 9.85,
+            "w": 9.65,
+            "h": 1.2,
+            "color": "#01a44c",
+            "depth": 0.02,
+            "pattern": "nested",
+            "layers": [
+              {
+                "color": "#ffffff",
+                "t": 0.06
+              },
+              {
+                "color": "#01a44c"
+              }
+            ],
+            "edge": true
+          },
+          {
+            "id": "e-t5-parapet",
+            "kind": "panel",
+            "name": "Sơn lan can tầng 5",
+            "x": 0.2,
+            "y": 13.13,
+            "w": 9.7,
+            "h": 1.25,
+            "color": "#01a44c",
+            "depth": 0.02,
+            "pattern": "nested",
+            "layers": [
+              {
+                "color": "#ffffff",
+                "t": 0.06
+              },
+              {
+                "color": "#01a44c"
+              }
+            ],
+            "edge": true
+          },
+          {
+            "id": "e-roof-parapet",
+            "kind": "panel",
+            "name": "Sơn lan can sân thượng",
+            "x": 0.15,
+            "y": 16.45,
+            "w": 9.8,
+            "h": 0.85,
+            "color": "#ffffff",
+            "depth": 0.02,
+            "pattern": "nested",
+            "layers": [
+              {
+                "color": "#ffffff",
+                "t": 0.06
+              },
+              {
+                "color": "#ffffff"
+              }
+            ],
+            "edge": true
+          },
+          {
+            "id": "e-t4-dot-1",
+            "kind": "panel",
+            "name": "Ô nhỏ tầng 4 – 1",
+            "x": 0.53,
+            "y": 10.28,
+            "w": 0.25,
+            "h": 0.4,
+            "color": "#ffffff",
+            "depth": 0.03,
+            "pattern": "outline",
+            "edge": true
+          },
+          {
+            "id": "e-t4-dot-2",
+            "kind": "panel",
+            "name": "Ô nhỏ tầng 4 – 2",
+            "x": 1.25,
+            "y": 10.28,
+            "w": 0.25,
+            "h": 0.4,
+            "color": "#ffffff",
+            "depth": 0.03,
+            "pattern": "outline",
+            "edge": true
+          },
+          {
+            "id": "e-t4-dot-3",
+            "kind": "panel",
+            "name": "Ô nhỏ tầng 4 – 3",
+            "x": 2.02,
+            "y": 10.28,
+            "w": 0.25,
+            "h": 0.4,
+            "color": "#ffffff",
+            "depth": 0.03,
+            "pattern": "outline",
+            "edge": true
+          },
+          {
+            "id": "e-t4-dot-4",
+            "kind": "panel",
+            "name": "Ô nhỏ tầng 4 – 4",
+            "x": 2.93,
+            "y": 10.28,
+            "w": 0.25,
+            "h": 0.4,
+            "color": "#ffffff",
+            "depth": 0.03,
+            "pattern": "outline",
+            "edge": true
+          },
+          {
+            "id": "e-t4-dot-5",
+            "kind": "panel",
+            "name": "Ô nhỏ tầng 4 – 5",
+            "x": 3.75,
+            "y": 10.28,
+            "w": 0.25,
+            "h": 0.4,
+            "color": "#ffffff",
+            "depth": 0.03,
+            "pattern": "outline",
+            "edge": true
+          },
+          {
+            "id": "e-t4-dot-6",
+            "kind": "panel",
+            "name": "Ô nhỏ tầng 4 – 6",
+            "x": 4.57,
+            "y": 10.28,
+            "w": 0.25,
+            "h": 0.4,
+            "color": "#ffffff",
+            "depth": 0.03,
+            "pattern": "outline",
+            "edge": true
+          },
+          {
+            "id": "e-t4-dot-7",
+            "kind": "panel",
+            "name": "Ô nhỏ tầng 4 – 7",
+            "x": 5.38,
+            "y": 10.28,
+            "w": 0.25,
+            "h": 0.4,
+            "color": "#ffffff",
+            "depth": 0.03,
+            "pattern": "outline",
+            "edge": true
+          },
+          {
+            "id": "e-t4-dot-8",
+            "kind": "panel",
+            "name": "Ô nhỏ tầng 4 – 8",
+            "x": 6.2,
+            "y": 10.28,
+            "w": 0.25,
+            "h": 0.4,
+            "color": "#ffffff",
+            "depth": 0.03,
+            "pattern": "outline",
+            "edge": true
+          },
+          {
+            "id": "e-t4-dot-9",
+            "kind": "panel",
+            "name": "Ô nhỏ tầng 4 – 9",
+            "x": 7.02,
+            "y": 10.28,
+            "w": 0.25,
+            "h": 0.4,
+            "color": "#ffffff",
+            "depth": 0.03,
+            "pattern": "outline",
+            "edge": true
+          },
+          {
+            "id": "e-t4-dot-10",
+            "kind": "panel",
+            "name": "Ô nhỏ tầng 4 – 10",
+            "x": 7.83,
+            "y": 10.28,
+            "w": 0.25,
+            "h": 0.4,
+            "color": "#ffffff",
+            "depth": 0.03,
+            "pattern": "outline",
+            "edge": true
+          },
+          {
+            "id": "e-t4-dot-11",
+            "kind": "panel",
+            "name": "Ô nhỏ tầng 4 – 11",
+            "x": 8.65,
+            "y": 10.28,
+            "w": 0.25,
+            "h": 0.4,
+            "color": "#ffffff",
+            "depth": 0.03,
+            "pattern": "outline",
+            "edge": true
+          },
+          {
+            "id": "e-t4-dot-12",
+            "kind": "panel",
+            "name": "Ô nhỏ tầng 4 – 12",
+            "x": 9.47,
+            "y": 10.28,
+            "w": 0.25,
+            "h": 0.4,
+            "color": "#ffffff",
+            "depth": 0.03,
+            "pattern": "outline",
+            "edge": true
+          },
+          {
+            "id": "e-bd-l-t2",
+            "kind": "panel",
+            "name": "Viền trái · tường tầng 2",
+            "x": -0.1,
+            "y": 3.32,
+            "w": 0.2,
+            "h": 3.32,
+            "color": "#333789",
+            "depth": 0,
+            "edge": true
+          },
+          {
+            "id": "e-bd-l-t3",
+            "kind": "panel",
+            "name": "Viền trái · tường biên tầng 3",
+            "x": -0.05,
+            "y": 6.35,
+            "w": 0.25,
+            "h": 0.9,
+            "color": "#333789",
+            "depth": 0.01,
+            "edge": true
+          },
+          {
+            "id": "e-bd-l-t4",
+            "kind": "panel",
+            "name": "Viền trái · tường biên tầng 4",
+            "x": 0,
+            "y": 9.46,
+            "w": 0.2,
+            "h": 3.95,
+            "color": "#333789",
+            "depth": 0,
+            "edge": true
+          },
+          {
+            "id": "e-bd-l-t5",
+            "kind": "panel",
+            "name": "Viền trái · tường biên tầng 5",
+            "x": 0,
+            "y": 13.28,
+            "w": 0.2,
+            "h": 3.32,
+            "color": "#333789",
+            "depth": 0.01,
+            "edge": true
+          },
+          {
+            "id": "e-bd-l-roof",
+            "kind": "panel",
+            "name": "Viền trái · lan can sân thượng",
+            "x": 0,
+            "y": 16.4,
+            "w": 0.2,
+            "h": 0.9,
+            "color": "#333789",
+            "depth": 0,
+            "edge": true
+          },
+          {
+            "id": "e-bd-l-in",
+            "kind": "panel",
+            "name": "Viền trái · tường trong tầng 3–5",
+            "x": -0.05,
+            "y": 6.64,
+            "w": 0.2,
+            "h": 9.96,
+            "color": "#333789",
+            "depth": 0.03,
+            "edge": false
+          },
+          {
+            "id": "e-bd-r-t2",
+            "kind": "panel",
+            "name": "Viền phải · tường tầng 2",
+            "x": 9.8,
+            "y": 3.32,
+            "w": 0.2,
+            "h": 3.32,
+            "color": "#333789",
+            "depth": 0.01,
+            "edge": true
+          },
+          {
+            "id": "e-bd-r-t3",
+            "kind": "panel",
+            "name": "Viền phải · lan can tầng 3",
+            "x": 9.85,
+            "y": 6.44,
+            "w": 0.2,
+            "h": 0.7,
+            "color": "#333789",
+            "depth": 0,
+            "edge": true
+          },
+          {
+            "id": "e-bd-r-t4",
+            "kind": "panel",
+            "name": "Viền phải · lan can tầng 4",
+            "x": 9.8,
+            "y": 9.71,
+            "w": 0.2,
+            "h": 1.45,
+            "color": "#333789",
+            "depth": 0,
+            "edge": true
+          },
+          {
+            "id": "e-bd-r-t5",
+            "kind": "panel",
+            "name": "Viền phải · tường biên tầng 5",
+            "x": 9.8,
+            "y": 12.98,
+            "w": 0.2,
+            "h": 3.5,
+            "color": "#333789",
+            "depth": 0,
+            "edge": true
+          },
+          {
+            "id": "e-bd-r-roof",
+            "kind": "panel",
+            "name": "Viền phải · lan can sân thượng",
+            "x": 9.8,
+            "y": 16.4,
+            "w": 0.2,
+            "h": 0.9,
+            "color": "#333789",
+            "depth": 0.01,
+            "edge": true
+          },
+          {
+            "id": "e-bd-r-in",
+            "kind": "panel",
+            "name": "Viền phải · tường trong tầng 3–5",
+            "x": 9.8,
+            "y": 6.64,
+            "w": 0.2,
+            "h": 9.96,
+            "color": "#333789",
+            "depth": 0,
+            "edge": false
+          },
+          {
+            "id": "e-parapet-line",
+            "kind": "panel",
+            "name": "Viền xanh đỉnh lan can mái",
+            "x": 0,
+            "y": 17.1,
+            "w": 10,
+            "h": 0.2,
+            "color": "#333789",
+            "depth": 0.14,
+            "edge": true
+          },
+          {
+            "id": "east-panel-mxjusdme19hc",
+            "kind": "panel",
+            "name": "Tường tầng 2 (xanh lá) (Bản sao)",
+            "x": 6.6,
+            "y": 3.15,
+            "w": 3.2,
+            "h": 3.32,
+            "color": "#f61f1e",
+            "depth": 0.01
+          }
+        ]
+      },
+      {
+        "id": "north",
+        "side": "north",
+        "name": "Mặt Bắc (dải màu 20 m)",
+        "offset": 20,
+        "length": 20,
+        "height": 17.3,
+        "thickness": 0.2,
+        "baseColor": "#ffffff",
+        "visible": true,
+        "elements": [
+          {
+            "id": "n-frame-left",
+            "kind": "panel",
+            "name": "Viền xanh trái",
+            "x": 0,
+            "y": 0,
+            "w": 0.7,
+            "h": 16.6,
+            "color": "#333789",
+            "depth": 0.05
+          },
+          {
+            "id": "n-frame-right",
+            "kind": "panel",
+            "name": "Viền xanh phải",
+            "x": 19.3,
+            "y": 0,
+            "w": 0.7,
+            "h": 16.6,
+            "color": "#333789",
+            "depth": 0.05
+          },
+          {
+            "id": "n-parapet",
+            "kind": "panel",
+            "name": "Lan can mái",
+            "x": 0,
+            "y": 16.6,
+            "w": 20,
+            "h": 0.7,
+            "color": "#333789",
+            "depth": 0.05
+          },
+          {
+            "id": "n-stripe-green",
+            "kind": "panel",
+            "name": "Dải đứng xanh lá",
+            "x": 4.1,
+            "y": 0,
+            "w": 2,
+            "h": 16.6,
+            "color": "#01a44c",
+            "depth": 0.05
+          },
+          {
+            "id": "n-stripe-red",
+            "kind": "panel",
+            "name": "Dải đứng đỏ",
+            "x": 6.7,
+            "y": 0,
+            "w": 2,
+            "h": 16.6,
+            "color": "#f61f1e",
+            "depth": 0.05
+          },
+          {
+            "id": "n-stripe-yellow",
+            "kind": "panel",
+            "name": "Dải đứng vàng",
+            "x": 9.35,
+            "y": 0,
+            "w": 2,
+            "h": 16.6,
+            "color": "#fdff0a",
+            "depth": 0.05
+          },
+          {
+            "id": "n-band-red",
+            "kind": "panel",
+            "name": "Dải ngang đỏ",
+            "x": 11.35,
+            "y": 2.9,
+            "w": 7.95,
+            "h": 1,
+            "color": "#f61f1e",
+            "depth": 0.05
+          },
+          {
+            "id": "n-band-yellow",
+            "kind": "panel",
+            "name": "Dải ngang vàng",
+            "x": 11,
+            "y": 4.15,
+            "w": 8.3,
+            "h": 1,
+            "color": "#fdff0a",
+            "depth": 0.05
+          },
+          {
+            "id": "n-band-green",
+            "kind": "panel",
+            "name": "Dải ngang xanh lá",
+            "x": 11.35,
+            "y": 5.35,
+            "w": 7.95,
+            "h": 1,
+            "color": "#01a44c",
+            "depth": 0.05
+          },
+          {
+            "id": "n-grid-1",
+            "kind": "grid",
+            "name": "Ô lưới đỏ 1",
+            "x": 1.7,
+            "y": 15.2,
+            "w": 1,
+            "h": 1,
+            "color": "#ef3434",
+            "depth": 0.04
+          },
+          {
+            "id": "n-grid-2",
+            "kind": "grid",
+            "name": "Ô lưới đỏ 2",
+            "x": 2.9,
+            "y": 15.2,
+            "w": 1,
+            "h": 1,
+            "color": "#ef3434",
+            "depth": 0.04
+          },
+          {
+            "id": "n-logo",
+            "kind": "image",
+            "name": "Logo ba lá",
+            "x": 12.6,
+            "y": 9.64,
+            "w": 4.9,
+            "h": 2.62,
+            "color": "#ffffff",
+            "depth": 0.04,
+            "src": "logo-ba-la.png",
+            "aspect": 1.87
+          },
+          {
+            "id": "n-tum",
+            "kind": "volume",
+            "name": "Tum thang (phần nhô lên mái)",
+            "x": 5.3,
+            "y": 16.7,
+            "w": 3.5,
+            "h": 2.4,
+            "color": "#01a44c",
+            "depth": -3.2
+          },
+          {
+            "id": "n-tum-roof",
+            "kind": "volume",
+            "name": "Mái tum",
+            "x": 4.7,
+            "y": 19.1,
+            "w": 4.7,
+            "h": 0.3,
+            "color": "#01a44c",
+            "depth": -3.6
+          },
+          {
+            "id": "n-tum-top",
+            "kind": "volume",
+            "name": "Tum nhỏ trên mái tum",
+            "x": 7.15,
+            "y": 19.4,
+            "w": 1.65,
+            "h": 1.25,
+            "color": "#01a44c",
+            "depth": -1.65
+          }
+        ]
+      }
+    ],
+    "railing": {
+      "frame": "#ffffff",
+      "bars": "#ffffff",
+      "cage": "#ffffff",
+      "pier": "#333789",
+      "pierIn": "#ffffff"
+    }
+  }
+}
