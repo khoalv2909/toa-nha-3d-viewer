@@ -115,7 +115,7 @@
         "name": "Mặt Đông (mặt tiền 10 m)",
         "offset": 0,
         "length": 10,
-        "height": 17.3,
+        "height": 16.65,
         "thickness": 0.2,
         "baseColor": "#ffffff",
         "visible": true,
@@ -142,7 +142,7 @@
             "w": 10,
             "h": 3.32,
             "color": "#fdff0a",
-            "depth": 0.02
+            "depth": 0
           },
           {
             "id": "e-t3-wall",
@@ -192,8 +192,8 @@
             "id": "e-t5-wall",
             "kind": "panel",
             "name": "Tường trong tầng 5 (xanh lá)",
-            "x": 0.25,
-            "y": 13.3,
+            "x": 0.2,
+            "y": 13.15,
             "w": 6.4,
             "h": 3.32,
             "color": "#f6fd1d",
@@ -237,7 +237,7 @@
             "id": "e-t5-window",
             "kind": "window",
             "name": "Cửa sổ tầng 5",
-            "x": 2.1,
+            "x": 1.3,
             "y": 14.03,
             "w": 3.5,
             "h": 1.6,
@@ -255,19 +255,23 @@
             "w": 1.3,
             "h": 2.15,
             "color": "#ffffff",
-            "depth": 0.05
+            "depth": 0.05,
+            "trim": "#0091ff",
+            "trimW": 0.1
           },
           {
             "id": "e-t5-vent",
             "kind": "vent",
             "name": "Lam đỏ tầng 5",
-            "x": 8.35,
+            "x": 8.55,
             "y": 13.93,
             "w": 0.9,
             "h": 1.75,
             "color": "#cb4943",
             "depth": 0.05,
-            "pattern": "louver"
+            "pattern": "louver",
+            "trim": "#0091ff",
+            "trimW": 0.1
           },
           {
             "id": "e-t4-window",
@@ -275,12 +279,10 @@
             "name": "Cửa sổ tầng 4",
             "x": 2.05,
             "y": 10.61,
-            "w": 3.5,
+            "w": 3.1,
             "h": 1.65,
             "color": "#9edaff",
-            "depth": 0.05,
-            "trim": "#f06eaa",
-            "trimW": 0.1
+            "depth": 0.05
           },
           {
             "id": "e-t4-door",
@@ -309,27 +311,23 @@
             "id": "e-t3-window",
             "kind": "window",
             "name": "Cửa sổ lớn tầng 3",
-            "x": 2.45,
+            "x": 2.1,
             "y": 7.35,
-            "w": 2.4,
+            "w": 3.05,
             "h": 1.6,
             "color": "#94d6ff",
-            "depth": 0.05,
-            "trim": "#f06eaa",
-            "trimW": 0.1
+            "depth": 0.05
           },
           {
             "id": "e-t3-window-s",
             "kind": "window",
             "name": "Cửa sổ nhỏ tầng 3",
-            "x": 5.3,
+            "x": 5.6,
             "y": 7.44,
             "w": 0.8,
             "h": 1.5,
             "color": "#99d8ff",
-            "depth": 0.05,
-            "trim": "#f06eaa",
-            "trimW": 0.1
+            "depth": 0.05
           },
           {
             "id": "e-t3-door",
@@ -364,7 +362,9 @@
             "h": 1.95,
             "color": "#b8615f",
             "depth": 0.05,
-            "pattern": "louver"
+            "pattern": "louver",
+            "trim": "#f61f1e",
+            "trimW": 0.1
           },
           {
             "id": "e-t2-window-a",
@@ -388,9 +388,9 @@
             "w": 3.5,
             "h": 1.95,
             "color": "#9edaff",
-            "depth": 0.09,
+            "depth": 0.07,
             "edge": false,
-            "trim": "#fdff0a",
+            "trim": "#0091ff",
             "trimW": 0.1
           },
           {
@@ -488,9 +488,9 @@
             "kind": "panel",
             "name": "Sơn lan can sân thượng",
             "x": 0.15,
-            "y": 16.45,
+            "y": 16.15,
             "w": 9.8,
-            "h": 0.85,
+            "h": 0.5,
             "color": "#ffffff",
             "depth": 0.02,
             "pattern": "nested",
@@ -809,9 +809,9 @@
             "id": "e-parapet-line",
             "kind": "panel",
             "name": "Viền xanh đỉnh lan can mái",
-            "x": 0,
-            "y": 17.1,
-            "w": 10,
+            "x": 0.05,
+            "y": 16.6,
+            "w": 9.9,
             "h": 0.2,
             "color": "#333789",
             "depth": 0.14,
@@ -826,6 +826,193 @@
             "w": 3.2,
             "h": 3.32,
             "color": "#f61f1e",
+            "depth": 0
+          },
+          {
+            "id": "east-panel-mxlnmyzi2gvg",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá) (Bản sao)",
+            "x": 1.65,
+            "y": 8.95,
+            "w": 3.9,
+            "h": 0.1,
+            "color": "#f61f1e",
+            "depth": 0.17
+          },
+          {
+            "id": "east-panel-mxlnoiqc3ou1",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá) (Bản sao) (Bản sao)",
+            "x": 1.55,
+            "y": 12.3,
+            "w": 4,
+            "h": 0.1,
+            "color": "#f61f1e",
+            "depth": 0.17
+          },
+          {
+            "id": "east-panel-mxlnv76343v6",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá) (Bản sao) (Bản sao)",
+            "x": 5.15,
+            "y": 8.15,
+            "w": 0.45,
+            "h": 0.05,
+            "color": "#ffffff",
+            "depth": 0.01
+          },
+          {
+            "id": "east-panel-mxlnx0nv5o54",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá) (Bản sao) (Bản sao) (Bản sao)",
+            "x": 5.15,
+            "y": 8.45,
+            "w": 0.45,
+            "h": 0.05,
+            "color": "#ffffff",
+            "depth": 0.01
+          },
+          {
+            "id": "east-panel-mxlnx0s96lwl",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá) (Bản sao) (Bản sao) (Bản sao) (Bản sao)",
+            "x": 5.15,
+            "y": 7.85,
+            "w": 0.45,
+            "h": 0.05,
+            "color": "#ffffff",
+            "depth": 0.01
+          },
+          {
+            "id": "east-panel-mxlnx0w577a1",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao)",
+            "x": 5.15,
+            "y": 8.75,
+            "w": 0.45,
+            "h": 0.05,
+            "color": "#ffffff",
+            "depth": 0.01
+          },
+          {
+            "id": "east-panel-mxlnysr7893j",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao)",
+            "x": 1.65,
+            "y": 7.85,
+            "w": 0.45,
+            "h": 0.05,
+            "color": "#ffffff",
+            "depth": 0.01
+          },
+          {
+            "id": "east-panel-mxlnyszf9jpd",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao)",
+            "x": 1.65,
+            "y": 8.15,
+            "w": 0.45,
+            "h": 0.05,
+            "color": "#ffffff",
+            "depth": 0.01
+          },
+          {
+            "id": "east-panel-mxlnyx9ga834",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao)",
+            "x": 1.65,
+            "y": 8.45,
+            "w": 0.45,
+            "h": 0.05,
+            "color": "#ffffff",
+            "depth": 0.01
+          },
+          {
+            "id": "east-panel-mxlnyxdubgok",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao)",
+            "x": 1.65,
+            "y": 8.75,
+            "w": 0.45,
+            "h": 0.05,
+            "color": "#ffffff",
+            "depth": 0.01
+          },
+          {
+            "id": "east-panel-mxlo0dtscdww",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao)",
+            "x": 5.15,
+            "y": 11.45,
+            "w": 0.45,
+            "h": 0.05,
+            "color": "#ffffff",
+            "depth": 0.01
+          },
+          {
+            "id": "east-panel-mxlo0e0gdap9",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (",
+            "x": 5.15,
+            "y": 11.75,
+            "w": 0.45,
+            "h": 0.05,
+            "color": "#ffffff",
+            "depth": 0.01
+          },
+          {
+            "id": "east-panel-mxlo0e8ned6i",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (",
+            "x": 3.15,
+            "y": 9.65,
+            "w": 0.45,
+            "h": 0.05,
+            "color": "#ffffff",
+            "depth": 0.01
+          },
+          {
+            "id": "east-panel-mxlo0ehnfspy",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (",
+            "x": 5.15,
+            "y": 12.05,
+            "w": 0.45,
+            "h": 0.05,
+            "color": "#ffffff",
+            "depth": 0.01
+          },
+          {
+            "id": "east-panel-mxlo1h88gyg4",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (",
+            "x": 1.6,
+            "y": 12.05,
+            "w": 0.45,
+            "h": 0.05,
+            "color": "#ffffff",
+            "depth": 0.01
+          },
+          {
+            "id": "east-panel-mxlo1hd2h6mv",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (",
+            "x": 1.6,
+            "y": 11.4,
+            "w": 0.45,
+            "h": 0.05,
+            "color": "#ffffff",
+            "depth": 0.01
+          },
+          {
+            "id": "east-panel-mxlo1hifivo0",
+            "kind": "panel",
+            "name": "Tường trong tầng 3 (xanh lá) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (Bản sao) (",
+            "x": 1.6,
+            "y": 11.75,
+            "w": 0.45,
+            "h": 0.05,
+            "color": "#ffffff",
             "depth": 0.01
           }
         ]

@@ -511,11 +511,18 @@ export class FacadeScene extends BuildingScene {
       depth = Math.max(0.01, depth);
       cz = depth / 2 + eps;
     }
-    if (el.trim) {
+    // Viền ngoài (phào chỉ): 4 thanh ôm quanh phần tử, dày bằng phần tử nên luôn thấy được
+    const whole = y0 <= el.y + 0.001 && y1 >= el.y + el.h - 0.001;
+    if (el.trim && whole) {
       const tw = clamp(Number(el.trimW) || 0.1, 0.01, 1);
-      const td = Math.max(0.006, Math.min(0.02, depth * 0.6));
+      const td = Math.max(0.012, depth);
+      const tz = td / 2 + (cz - depth / 2); // mặt sau trùng mặt sau phần tử
       const trimMat = new THREE.MeshStandardMaterial({ color: toColor(el.trim), roughness: 0.85 });
-      this.addFacadeMesh(piece, new THREE.BoxGeometry(w + 2 * tw, h + 2 * tw, td), trimMat, cx, cy, td / 2 + eps);
+      const bar = (bw, bh, bx, by) => this.addFacadeMesh(piece, new THREE.BoxGeometry(bw, bh, td), trimMat, bx, by, tz);
+      bar(w + 2 * tw, tw, cx, cy + h / 2 + tw / 2);
+      bar(w + 2 * tw, tw, cx, cy - h / 2 - tw / 2);
+      bar(tw, h, cx - w / 2 - tw / 2, cy);
+      bar(tw, h, cx + w / 2 + tw / 2, cy);
     }
 
     const glossy = el.kind === 'window';
