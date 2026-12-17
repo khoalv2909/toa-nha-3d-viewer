@@ -12,6 +12,12 @@ const H = () => BUILDING.floorHeight;
 const SLAB_COVER = 0.25; // bề dày sàn cần che ở mép ban công
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const toColor = (hex) => new THREE.Color(hex);
+// Vật liệu sơn có ghi chú tên + mã màu (để chạm vào xem mã màu)
+const paintMat = (opts, paint) => {
+  const m = new THREE.MeshStandardMaterial(opts);
+  m.userData.paint = paint;
+  return m;
+};
 
 // Hướng của từng cạnh: right = chiều "sang phải" khi đứng ngoài nhìn vào, normal = pháp tuyến ra ngoài
 const SIDE_FRAME = {
@@ -154,6 +160,7 @@ export class FacadeScene extends BuildingScene {
         for (const f of floors) this.buildElementPiece(g, wall, element, f, index);
       });
     }
+    this.paintTag = null;
 
     // Mặt dưới phần sàn nhô thêm so với tầng dưới: sơn theo màu dải mép sàn, không lộ màu sàn
     for (const f of floors) {
@@ -172,7 +179,8 @@ export class FacadeScene extends BuildingScene {
         root.add(g);
         const plane = new THREE.Mesh(
           new THREE.PlaneGeometry(wall.length, extra + 0.02),
-          new THREE.MeshStandardMaterial({ color: toColor(band?.color ?? wall.baseColor), roughness: 0.9 })
+          paintMat({ color: toColor(band?.color ?? wall.baseColor), roughness: 0.9 },
+            { name: `Mặt dưới sàn nhô – ${wall.name ?? wall.side}`, color: band?.color ?? wall.baseColor })
         );
         plane.rotation.x = Math.PI / 2;
         plane.position.set(wall.offset + wall.length / 2, slabY - SLAB_COVER - 0.003, -extra / 2);
@@ -217,8 +225,8 @@ export class FacadeScene extends BuildingScene {
     const len = x1 - x0;
     const shadows = this.renderer.shadowMap.enabled;
     const rc = { ...RAILING_COLORS, ...(this.layout?.facades?.railing ?? {}) };
-    const metal = new THREE.MeshStandardMaterial({ color: toColor(rc.frame), roughness: 0.45, metalness: 0.35 });
-    const barMat = new THREE.MeshStandardMaterial({ color: toColor(rc.bars), roughness: 0.45, metalness: 0.3 });
+    const metal = paintMat({ color: toColor(rc.frame), roughness: 0.45, metalness: 0.35 }, { name: 'Khung lan can / rào', color: rc.frame });
+    const barMat = paintMat({ color: toColor(rc.bars), roughness: 0.45, metalness: 0.3 }, { name: 'Song lan can', color: rc.bars });
     const add = (geo, mat, x, y, z, cast = false) => {
       const m = new THREE.Mesh(geo, mat);
       m.position.set(x, y, z);
@@ -250,7 +258,7 @@ export class FacadeScene extends BuildingScene {
     const faceColor = this.layout?.facades?.walls?.find(w => w.side === side && w.visible !== false)?.baseColor ?? '#0b4fa3';
     const soffit = add(
       new THREE.PlaneGeometry(len, depth + 0.02),
-      new THREE.MeshStandardMaterial({ color: toColor(faceColor), roughness: 0.9 }),
+      paintMat({ color: toColor(faceColor), roughness: 0.9 }, { name: 'Trần ban công', color: faceColor }),
       x0 + len / 2, f * H() - SLAB_COVER - 0.003, -depth / 2 - 0.01
     );
     soffit.rotation.x = Math.PI / 2;
@@ -268,13 +276,13 @@ export class FacadeScene extends BuildingScene {
       const u1 = Math.max(edgeX, edgeX + dir * pw);
       const inner = wall?.elements.find(e => e.kind === 'panel' && !isEdgeElement(e)
         && wall.offset + e.x <= u0 + 0.02 && wall.offset + e.x + e.w >= u1 - 0.02 && e.y <= midY && e.y + e.h >= midY);
-      const borderMat = new THREE.MeshStandardMaterial({ color: toColor(rc.pier), roughness: 0.85 });
+      const borderMat = paintMat({ color: toColor(rc.pier), roughness: 0.85 }, { name: 'Viền tường biên ban công', color: rc.pier });
       add(new THREE.BoxGeometry(bw, ph, depth), borderMat, edgeX + dir * bw / 2, midY, -depth / 2, true);
       if (pw - bw > 0.01) {
-        const restMat = new THREE.MeshStandardMaterial({ color: toColor(inner?.color ?? faceColor), roughness: 0.85 });
+        const restMat = paintMat({ color: toColor(inner?.color ?? faceColor), roughness: 0.85 }, { name: 'Tường biên ban công', color: inner?.color ?? faceColor });
         add(new THREE.BoxGeometry(pw - bw, ph, depth), restMat, edgeX + dir * (bw + (pw - bw) / 2), midY, -depth / 2, true);
       }
-      const faceMat = new THREE.MeshStandardMaterial({ color: toColor(rc.pierIn), roughness: 0.9 });
+      const faceMat = paintMat({ color: toColor(rc.pierIn), roughness: 0.9 }, { name: 'Mặt trong tường biên', color: rc.pierIn });
       const face = add(new THREE.PlaneGeometry(depth, ph), faceMat, edgeX + dir * (pw + 0.003), midY, -depth / 2);
       face.rotation.y = dir * Math.PI / 2;
     };
@@ -284,7 +292,7 @@ export class FacadeScene extends BuildingScene {
     // Tường thấp / tường lan can bê tông
     if (lowWall > 0.01) {
       const color = this.layout?.facades?.walls?.find(w => w.side === side && w.visible !== false)?.baseColor ?? '#0b4fa3';
-      const wallMat = new THREE.MeshStandardMaterial({ color: toColor(color), roughness: 0.85 });
+      const wallMat = paintMat({ color: toColor(color), roughness: 0.85 }, { name: 'Tường lan can', color });
       add(new THREE.BoxGeometry(lenR, lowWall, 0.2), wallMat, xs + lenR / 2, base + lowWall / 2, -0.1, true);
       for (const x of sides) add(new THREE.BoxGeometry(0.2, lowWall, depth), wallMat, x, base + lowWall / 2, -depth / 2, true);
     }
@@ -316,10 +324,11 @@ export class FacadeScene extends BuildingScene {
       const cTop = this.cageTop(f, side, base + railH);
       const ch = cTop - cBottom;
       if (ch > 0.3) {
-        const cageMat = new THREE.MeshStandardMaterial({ color: toColor(rc.cage), roughness: 0.45, metalness: 0.3 });
+        const cageMat = paintMat({ color: toColor(rc.cage), roughness: 0.45, metalness: 0.3 }, { name: 'Song rào an toàn', color: rc.cage });
         const net = new THREE.MeshStandardMaterial({
           color: 0x3a4048, transparent: true, opacity: 0.16, roughness: 0.9, side: THREE.DoubleSide, depthWrite: false
         });
+        net.userData.noPick = true; // lưới mờ: chạm xuyên qua tới lớp sơn phía sau
         const cy = cBottom + ch / 2;
         add(new THREE.PlaneGeometry(lenR - 0.04, ch), net, xs + lenR / 2, cy, zc);
         for (const x of sides) {
@@ -350,6 +359,7 @@ export class FacadeScene extends BuildingScene {
   addFacadeMesh(parent, geometry, mat, x, y, z) {
     const m = new THREE.Mesh(geometry, mat);
     m.position.set(x, y, z);
+    if (this.paintTag) m.userData.paint = this.paintTag;
     m.receiveShadow = true;
     m.castShadow = false;
     parent.add(m);
@@ -400,6 +410,7 @@ export class FacadeScene extends BuildingScene {
     const h = seg.b - seg.a;
     const cy = (seg.a + seg.b) / 2;
     const baseMat = new THREE.MeshStandardMaterial({ color: toColor(wall.baseColor), roughness: 0.85 });
+    this.paintTag = { name: wall.name ?? 'Mặt tường', color: wall.baseColor };
     if (!seg.noMain) {
       const main = this.addFacadeMesh(strip, new THREE.BoxGeometry(wall.length, h, t), baseMat, wall.offset + wall.length / 2, cy, -t / 2);
       main.castShadow = this.renderer.shadowMap.enabled;
@@ -427,10 +438,12 @@ export class FacadeScene extends BuildingScene {
     const leftExt = seg.retL && wall.offset <= 0.001 ? frame.ext[adj.left] - fromL : 0;
     const rightExt = seg.retR && wall.offset + wall.length >= sideLen - 0.001 ? frame.ext[adj.right] - fromR : 0;
     if (leftExt > 0.01) {
+      this.paintTag = { name: `Đoạn ôm góc – ${wall.name ?? wall.side}`, color: colorOf(adj.left, false) };
       const mat = new THREE.MeshStandardMaterial({ color: toColor(colorOf(adj.left, false)), roughness: 0.85 });
       this.addFacadeMesh(strip, new THREE.BoxGeometry(leftExt, h, t + 0.01), mat, wall.offset - fromL - leftExt / 2, cy, -t / 2 + 0.005);
     }
     if (rightExt > 0.01) {
+      this.paintTag = { name: `Đoạn ôm góc – ${wall.name ?? wall.side}`, color: colorOf(adj.right, true) };
       const mat = new THREE.MeshStandardMaterial({ color: toColor(colorOf(adj.right, true)), roughness: 0.85 });
       this.addFacadeMesh(strip, new THREE.BoxGeometry(rightExt, h, t + 0.01), mat, wall.offset + wall.length + fromR + rightExt / 2, cy, -t / 2 + 0.005);
     }
@@ -466,13 +479,18 @@ export class FacadeScene extends BuildingScene {
     const eps = 0.004 + index * 0.0012;
     const v0 = (y0 - el.y) / el.h;
     const v1 = (y1 - el.y) / el.h;
+    const name = el.name || 'Phần tử mặt đứng';
+    const tag = { name, color: el.color };
+    this.paintTag = tag;
 
+    if (el.kind === 'image' || el.kind === 'logo') this.paintTag = null; // ảnh / logo: không phải mảng sơn, chạm xuyên qua
     if (el.kind === 'image') {
       const tex = this.imageTexture(el.src, v0, v1);
       const mat = tex
         ? new THREE.MeshStandardMaterial({ map: tex, roughness: 0.75, transparent: true, side: THREE.FrontSide })
         : new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.9 });
       if (tex) mat.userData.keepMap = true;
+      mat.userData.noPick = true; // ảnh: chạm xuyên qua tới mảng sơn phía sau
       this.addFacadeMesh(piece, new THREE.PlaneGeometry(w, h), mat, cx, cy, Math.max(0.01, el.depth || 0.04) + eps);
       return;
     }
@@ -480,6 +498,7 @@ export class FacadeScene extends BuildingScene {
       const tex = this.patternTexture('logo', el.color, w, el.h, v0, v1);
       const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.05, roughness: 0.7 });
       mat.userData.keepMap = true;
+      mat.userData.noPick = true;
       this.addFacadeMesh(piece, new THREE.PlaneGeometry(w, h), mat, cx, cy, Math.max(0.01, el.depth || 0.04) + eps);
       return;
     }
@@ -519,10 +538,12 @@ export class FacadeScene extends BuildingScene {
       const tz = td / 2 + (cz - depth / 2); // mặt sau trùng mặt sau phần tử
       const trimMat = new THREE.MeshStandardMaterial({ color: toColor(el.trim), roughness: 0.85 });
       const bar = (bw, bh, bx, by) => this.addFacadeMesh(piece, new THREE.BoxGeometry(bw, bh, td), trimMat, bx, by, tz);
+      this.paintTag = { name: `Viền – ${name}`, color: el.trim };
       bar(w + 2 * tw, tw, cx, cy + h / 2 + tw / 2);
       bar(w + 2 * tw, tw, cx, cy - h / 2 - tw / 2);
       bar(tw, h, cx - w / 2 - tw / 2, cy);
       bar(tw, h, cx + w / 2 + tw / 2, cy);
+      this.paintTag = tag;
     }
 
     const glossy = el.kind === 'window';
@@ -532,6 +553,8 @@ export class FacadeScene extends BuildingScene {
       ? new THREE.MeshStandardMaterial({ color: toColor(el.side ?? VOLUME_SIDE), roughness: 0.85 })
       : null;
     const boxMats = sideMat ? [sideMat, sideMat, sideMat, sideMat, boxMat, sideMat] : boxMat;
+    if (layers) tag.color = layers[0].color;
+    if (sideMat) tag.side = { index: 4, color: el.side ?? VOLUME_SIDE };
     const box = this.addFacadeMesh(piece, new THREE.BoxGeometry(w, h, depth), boxMats, cx, cy, cz);
     box.castShadow = this.renderer.shadowMap.enabled && (el.depth > 0.1 || el.depth < 0);
 
@@ -553,8 +576,59 @@ export class FacadeScene extends BuildingScene {
       const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: glossy ? 0.35 : 0.8, metalness: glossy ? 0.12 : 0.02 });
       mat.userData.keepMap = true;
       const front = cz + depth / 2 + 0.002;
+      // Mặt trước có hoa văn: màu tại điểm chạm tính theo lớp sơn (nested / frame / outline)
+      this.paintTag = { name, color: el.color, pattern, layers, w, elH: el.h, yOff: y0 - el.y, pieceH: h };
       this.addFacadeMesh(piece, new THREE.PlaneGeometry(w, h), mat, cx, cy, front);
+      this.paintTag = tag;
     }
+  }
+
+  // ------------------------------------------------------------------ chạm để xem mã màu
+  // Trả về { name, color, point } của mảng sơn đầu tiên dưới điểm chạm, hoặc null
+  pickPaint(clientX, clientY) {
+    if (!this.modelRoot) return null;
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    const ndc = new THREE.Vector2(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -((clientY - rect.top) / rect.height) * 2 + 1
+    );
+    this.raycaster ??= new THREE.Raycaster();
+    this.raycaster.setFromCamera(ndc, this.camera);
+    for (const hit of this.raycaster.intersectObject(this.modelRoot, true)) {
+      const obj = hit.object;
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      if (!obj.isMesh || mats.some(m => m?.userData?.noPick)) continue;
+      const mat = Array.isArray(obj.material) ? obj.material[hit.face?.materialIndex ?? 0] : obj.material;
+      const tag = obj.userData.paint ?? mat?.userData?.paint;
+      if (!tag) return null; // chạm vào sàn, mái… không phải mảng sơn mặt đứng
+      return { ...this.paintAt(tag, hit), point: hit.point.clone() };
+    }
+    return null;
+  }
+
+  paintAt(tag, hit) {
+    if (tag.side && hit.face && hit.face.materialIndex !== tag.side.index) {
+      return { name: `${tag.name} (mặt bên)`, color: tag.side.color };
+    }
+    if (tag.pattern && hit.uv && tag.w) {
+      const x = hit.uv.x * tag.w;
+      const y = tag.yOff + hit.uv.y * tag.pieceH;
+      const d = Math.min(x, tag.w - x, y, tag.elH - y); // khoảng cách tới mép phần tử (m)
+      if (tag.layers?.length) {
+        let inset = 0;
+        let idx = 0;
+        tag.layers.forEach((layer, i) => {
+          if (d >= inset - 1e-6) idx = i;
+          inset += Math.max(0, layer.t ?? 0);
+        });
+        const n = tag.layers.length;
+        const differ = new Set(tag.layers.map(l => String(l.color).toLowerCase())).size > 1;
+        const label = idx === 0 ? 'lớp ngoài' : idx === n - 1 ? 'lõi' : `lớp ${idx + 1}`;
+        return { name: differ ? `${tag.name} – ${label}` : tag.name, color: tag.layers[idx].color };
+      }
+      if (tag.pattern === 'outline' && d > 0.035) return { name: `${tag.name} – nền`, color: '#ffffff' };
+    }
+    return { name: tag.name, color: tag.color };
   }
 
   // ------------------------------------------------------------------ texture

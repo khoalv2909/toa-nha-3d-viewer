@@ -110,6 +110,7 @@ export class BuildingScene {
         this.needsRender = false;
         this.updateFog();
         this.renderer.render(this.scene, this.camera);
+        this.onRender?.();
       }
     };
     loop();

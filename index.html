@@ -6,7 +6,7 @@
   <meta name="viewport"
     content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f1f5f9" />
-  <meta name="description" content="Xem mô hình 3D tòa nhà 5 tầng: kéo để xoay, chụm hai ngón để thu phóng." />
+  <meta name="description" content="Xem mô hình 3D tòa nhà 5 tầng: kéo để xoay, chụm hai ngón để thu phóng, chạm vào mảng sơn để xem mã màu." />
   <!-- Thêm vào Màn hình chính (iPhone / Android): mở như ứng dụng, không có thanh địa chỉ -->
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -32,7 +32,25 @@
     </svg>
   </button>
 
-  <div id="hint" class="hint">Kéo để xoay · Chụm hai ngón để thu phóng</div>
+  <div id="hint" class="hint">Kéo để xoay · Chụm hai ngón để thu phóng<br />Chạm vào mảng sơn để xem mã màu</div>
+
+  <!-- Ghi chú màu sơn: hiện khi chạm vào một mảng sơn -->
+  <div id="paint-marker" class="paint-marker" hidden></div>
+  <div id="paint-card" class="paint-card" role="dialog" aria-label="Mã màu mảng sơn" hidden>
+    <div class="pc-head">
+      <span class="pc-swatch"></span>
+      <div class="pc-title">
+        <div class="pc-name"></div>
+        <div class="pc-sub">Chạm vào mã để sao chép</div>
+      </div>
+      <button class="pc-close" type="button" aria-label="Đóng">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+    <button class="pc-row" type="button" data-fmt="hex"><span class="pc-k">HEX</span><span class="pc-v"></span><span class="pc-copy">Chép</span></button>
+    <button class="pc-row" type="button" data-fmt="rgb"><span class="pc-k">RGB</span><span class="pc-v"></span><span class="pc-copy">Chép</span></button>
+    <button class="pc-row" type="button" data-fmt="hsl"><span class="pc-k">HSL</span><span class="pc-v"></span><span class="pc-copy">Chép</span></button>
+  </div>
   <div id="loading" class="loading">Đang tải mô hình…</div>
 
   <div id="ios-tip" class="sheet-backdrop" hidden>

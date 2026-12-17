@@ -6,6 +6,7 @@ Người xem chỉ cần mở link, không phải cài gì.
 - **Kéo một ngón** (hoặc kéo chuột): xoay 360° quanh tòa nhà.
 - **Chụm / mở hai ngón** (hoặc cuộn chuột): thu nhỏ / phóng to.
 - **Nút ⛶ góc trên bên phải**: bật / tắt toàn màn hình.
+- **Chạm (bấm) vào một mảng sơn**: hiện tên mảng và mã màu theo 3 dạng HEX, RGB, HSL; chạm vào mã để sao chép. Kéo xoay hoặc bấm ✕ để ẩn.
 - Tự căn tòa nhà vừa màn hình, khi cầm dọc lẫn cầm ngang.
 - Không có bảng điều khiển, chỉnh sửa, đo đạc hay đi bộ.
 
